@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src blob: mediastream:; worker-src 'self'">
+<title>Wingsuit</title>
+<style>
+  :root { --ink:#12211F; --ink2:#1D302D; --line:#34504B; --text:#F4F1E8; --dim:#A9BAB5; --go:#FF6B2C; --go-ink:#1B0B03; --ok:#8FD6B4; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { background:transparent; overflow:hidden; user-select:none; }
+  body { font:14px/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; color:var(--text); }
+  #root { display:inline-block; padding:6px; width:520px; }
+  .panel { background:var(--ink); border:1px solid var(--line); border-radius:18px; }
+  #ask { padding:16px; margin-bottom:8px; border-color:var(--go); }
+  #ask h2 { font-size:17px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+  #ask .where { color:var(--dim); font-size:13px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #ask pre { font:inherit; background:var(--ink2); border-radius:10px; padding:10px 12px; margin-top:10px; max-height:150px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
+  #ask .row { display:flex; gap:8px; margin-top:14px; }
+  button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--ok); outline-offset:2px; }
+  .big { flex:1; padding:10px 14px; border-radius:11px; font-weight:600; background:var(--ink2); }
+  .big:hover { background:#29423E; }
+  .big.yes { background:var(--go); color:var(--go-ink); }
+  .big.yes:hover { background:#FF8450; }
+  #main { display:flex; align-items:center; gap:10px; padding:9px 10px; min-height:62px; }
+  #orb { flex:none; width:44px; height:44px; border-radius:50%; background:var(--go); color:var(--go-ink); display:grid; place-items:center; }
+  #orb:hover { background:#FF8450; }
+  body[data-state=live] #orb, body[data-state=connecting] #orb { background:var(--ink2); color:var(--text); }
+  body[data-state=live] #orb:hover, body[data-state=connecting] #orb:hover { background:#29423E; }
+  #orb canvas { width:44px; height:44px; }
+  #orb svg { width:20px; height:20px; }
+  body[data-state=idle] #orb canvas, body:not([data-state=idle]) #orb svg { display:none; }
+  #mid { flex:1; min-width:0; }
+  #line { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; direction:ltr; }
+  #line.wrap { white-space:normal; }
+  #line .me { color:var(--dim); }
+  #doing { color:var(--go); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #text { width:100%; font:inherit; font-size:13px; color:var(--text); background:none; border:0; padding:1px 0; outline:none; user-select:text; }
+  #text::placeholder { color:var(--dim); opacity:1; }
+  .icon { flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; color:var(--dim); }
+  .icon:hover { background:var(--ink2); color:var(--text); }
+  .icon svg { width:18px; height:18px; }
+  .icon[aria-pressed=true] { color:var(--go); }
+  body[data-state=idle] .on, body:not([data-state=idle]) .off { display:none; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body data-state="idle">
+<div id="root">
+  <div id="ask" class="panel" role="alertdialog" aria-labelledby="ask-q" hidden>
+    <h2 id="ask-q"></h2>
+    <div class="where"></div>
+    <pre hidden></pre>
+    <div class="row"><button class="big" id="no">Don’t</button><button class="big yes" id="yes">Do it</button></div>
+  </div>
+  <div id="main" class="panel">
+    <button id="orb" aria-label="Start talking" title="Start or stop (Ctrl+Shift+Space)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5V18"/></svg>
+      <canvas width="88" height="88"></canvas>
+    </button>
+    <div id="mid">
+      <div id="line">Press the mic and tell me what to do</div>
+      <div id="doing" hidden></div>
+      <input id="text" type="text" placeholder="or type here" aria-label="Type an instruction" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="icon on" id="mute" aria-pressed="false" aria-label="Mute microphone" title="Mute microphone"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5V18"/><path class="slash" d="M3 3l14 14" visibility="hidden"/></svg></button>
+    <button class="icon on" id="stop" aria-label="Stop" title="Stop (press Esc twice)"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="5" width="10" height="10" rx="2"/></svg></button>
+    <button class="icon off" id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg></button>
+    <button class="icon off" id="hide" aria-label="Hide" title="Hide (Ctrl+Shift+Space brings it back)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 14h10"/></svg></button>
+    <button class="icon" id="quit" aria-label="Close Wingsuit" title="Close Wingsuit completely"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+</div>
+<script src="bar.js"></script>
+</body>
+</html>

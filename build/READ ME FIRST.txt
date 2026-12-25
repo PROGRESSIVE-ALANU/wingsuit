@@ -1,0 +1,45 @@
+WINGSUIT
+Talk to your PC and watch it do things, live. For Windows 10 and 11.
+
+START
+1. Double-click Wingsuit.exe. The first start takes a little while.
+2. Windows may say "Windows protected your PC", because this is a homemade
+   app with no paid certificate. Only continue if you got it straight from
+   the person who made it: click More info, then Run anyway.
+3. It asks for a free Google Gemini key. Press the button, sign in, press
+   "Create API key", copy it, paste it. You only do this once.
+4. Press the orange mic and talk. Headphones work best.
+
+TRY SAYING
+"Open YouTube and find lo-fi beats"
+"Open my downloads"
+"What did I download last?"
+"Find my resume and open it"
+"Where do I change my wallpaper?"
+"Open Notepad and write a haiku about finals week"
+"No wait, make it about pizza"
+
+STOP
+Press Esc twice, press the stop button, or say "stop".
+Ctrl+Shift+Space turns it on and off.
+
+CLOSE
+The X on the bar closes it completely, any time. The dash hides it: bring it
+back with Ctrl+Shift+Space or the orange icon near the clock.
+
+GOOD TO KNOW
+- An orange edge around the screen means it is on: it can see the whole main
+  screen, hear the mic, and use the mouse and keyboard.
+- It can look up file names, folder names and open windows on this PC. It
+  can't read inside a file unless that file is open on the screen.
+- Your screen, voice and those names go to Google. On a free key Google may use them to
+  improve its products, and people there may review them. Close private stuff.
+- It is built to ask before it sends, deletes, buys or installs, and not to
+  type passwords. It can still make mistakes, so keep an eye on it.
+- It switches itself off after 8 quiet minutes.
+
+REMOVE IT
+Close it with the X, then delete Wingsuit.exe and the folder %APPDATA%\wingsuit (your key is in there).
+You can also delete the key at aistudio.google.com/apikey.
+
+Not made by or connected to OpenAI or Google.

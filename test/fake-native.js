@@ -1,0 +1,8 @@
+const fs=require('fs');const role=process.argv[2];const log=process.env.WINGSUIT_TEST_LOG;let stopped=false;let foc='Editor';
+const S=ms=>new Promise(r=>setTimeout(r,ms));let target='Play';
+const ops={size:()=>({w:1280,h:+process.env.H||720}),foreground:()=>({hwnd:5,title:fs.existsSync(log+'.title')?fs.readFileSync(log+'.title','utf8'):'Notes',process:'chrome.exe',pid:1}),
+at:({x})=>({pid:1,type:'button',name:x>900?'Send':'Play',password:false}),focused:()=>({pid:1,type:'text box',name:'Body',password:fs.existsSync(log+'.pw')}),
+windows:()=>[{hwnd:5,title:'Notes',process:'chrome.exe',pid:1},{hwnd:9,title:'Essay draft - Word',process:'winword.exe',pid:2,minimized:true}],front:({hwnd})=>hwnd===9,spotify:()=>({hwnd:77,title:fs.existsSync(log+'.song')?fs.readFileSync(log+'.song','utf8'):'Spotify Premium'}),command:({cmd})=>{if(cmd===14&&!fs.existsSync(log+'.deaf'))fs.writeFileSync(log+'.song',ops.spotify().title.includes(' - ')?'Spotify Premium':'Asake - Joha')},volume:({level})=>({volume:level??40,muted:false}),window:({what})=>({window:'Notes',gone:what!=='maximize',front:'Desktop'}),battery:()=>({percent:80,plugged_in:false}),begin(){stopped=false},end(){},stop(){stopped=true},focus(){return true},
+async type({text}){for(const c of text){if(stopped)throw new Error('STOPPED');await S(10)}},async click(){},async scroll(){},async key(){},async move(){},async drag(){}};
+process.on('message',async({id,op,args})=>{if(role==='input'&&!['size','foreground'].includes(op))fs.appendFileSync(log,op+' '+JSON.stringify(args||{})+'\n');try{process.send({id,ok:true,value:(await ops[op](args||{}))??null})}catch(e){process.send({id,ok:false,error:e.message})}});
+process.on('disconnect',()=>process.exit());process.send({event:'ready'});

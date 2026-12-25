@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>Wingsuit marks</title>
+<style>
+  html,body { margin:0; height:100%; background:transparent; overflow:hidden; font:600 16px/1.3 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+  #frame { position:fixed; inset:0; border:3px solid #FF6B2C; opacity:0; transition:opacity .3s; }
+  #frame.on { opacity:.85; }
+  .tap { position:fixed; width:44px; height:44px; margin:-22px; border-radius:50%; border:3px solid #FF6B2C; animation:tap .55s ease-out forwards; }
+  @keyframes tap { from { transform:scale(.3); opacity:1; } to { transform:scale(1.25); opacity:0; } }
+  .target { position:fixed; width:52px; height:52px; margin:-26px; border-radius:50%; border:4px solid #FF6B2C; box-shadow:0 0 0 3px #12211F; }
+  #pointer { position:fixed; left:0; top:0; width:30px; height:34px; opacity:0; transition:transform .19s cubic-bezier(.3,.7,.3,1), opacity .25s; will-change:transform; }
+  #pointer.on { opacity:1; }
+  #pointer svg { position:static; width:30px; height:34px; overflow:visible; }
+  svg { position:fixed; inset:0; width:100%; height:100%; }
+  svg * { vector-effect:non-scaling-stroke; }
+  .tag { position:fixed; background:#12211F; color:#F4F1E8; border:2px solid #FF6B2C; border-radius:10px; padding:6px 11px; max-width:320px; }
+  @media (prefers-reduced-motion:reduce) { .tap { animation-duration:.01s; } #frame, #pointer { transition:none; } }
+</style></head>
+<body><div id="frame"></div><div id="marks"></div><div id="pointer"><svg viewBox="0 0 30 34"><path d="M3 2 L3 26 L9.5 20.5 L14 31 L19 29 L14.5 18.8 L23 18.5 Z" fill="#FF6B2C" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M3 2 L3 26 L9.5 20.5 L14 31 L19 29 L14.5 18.8 L23 18.5 Z" fill="none" stroke="#12211F" stroke-width=".8" stroke-linejoin="round"/></svg></div><script src="overlay.js"></script></body></html>

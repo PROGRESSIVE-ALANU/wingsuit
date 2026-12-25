@@ -1,0 +1,69 @@
+{
+  "name": "wingsuit",
+  "productName": "Wingsuit",
+  "version": "1.3.0",
+  "description": "Talk to your PC and watch it do things, live.",
+  "author": "Alanuloluwa Ogunleye",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/gate.test.js test/pc.test.js test/music.test.js"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "ws": "^8.23.4"
+  },
+  "build": {
+    "appId": "app.wingsuit.desktop",
+    "productName": "Wingsuit",
+    "asar": false,
+    "files": [
+      "app/**",
+      "package.json",
+      "!node_modules/koffi/{doc,vendor}/**",
+      "!node_modules/koffi/src/**/*.{cc,hh,S,asm,c,h}",
+      "!node_modules/@koromix/koffi-linux-x64/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "publish": null,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Wingsuit.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": true,
+      "differentialPackage": false,
+      "artifactName": "Wingsuit Setup.exe",
+      "shortcutName": "Wingsuit"
+    }
+  },
+  "optionalDependencies": {
+    "@koromix/koffi-win32-x64": "3.5.1"
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>Wingsuit</title>
+<style>
+  :root { --ink:#12211F; --dim:#51635F; --paper:#F3F1EA; --go:#FF6B2C; --line:#C9CFC6; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--paper); padding:26px 40px 24px; user-select:none; }
+  h1 { font:700 34px/1.1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.02em; }
+  h1 + p { margin-top:8px; font-size:16px; }
+  h2 { font-size:15px; font-weight:700; margin:18px 0 6px; }
+  ul { padding-left:18px; } li { margin:4px 0; }
+  kbd { font:600 13px "Segoe UI",system-ui,sans-serif; border:1px solid var(--line); background:#fff; border-radius:5px; padding:1px 6px; white-space:nowrap; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  input,select { width:100%; font:inherit; color:inherit; background:#fff; border:1px solid #8D9A95; border-radius:10px; padding:10px 12px; }
+  .row { display:flex; gap:10px; align-items:end; } .row > :first-child { flex:1; } .row .voice { width:150px; }
+  button { font:inherit; font-weight:600; cursor:pointer; border-radius:11px; padding:11px 18px; border:1px solid var(--ink); background:none; color:var(--ink); }
+  button:hover { background:#E6E4DA; }
+  #save { width:100%; margin-top:8px; background:var(--go); border-color:var(--go); color:#1B0B03; font-size:16px; } #save:hover { background:#FF8450; }
+  :focus-visible { outline:3px solid #2E7D63; outline-offset:2px; }
+  #note { min-height:22px; margin-top:8px; color:#A32B00; font-weight:600; }
+  .small { color:var(--dim); font-size:13px; margin-top:10px; }
+  .get { margin-bottom:14px; }
+</style></head>
+<body>
+  <h1>Wingsuit</h1>
+  <p>Talk to your PC and watch it do things, live.</p>
+
+  <h2>What you’re switching on</h2>
+  <ul>
+    <li>While it’s running it sees your whole screen, hears your mic, and can click and type for you with its own orange pointer. An orange edge around the screen means it’s on.</li>
+    <li>It’s built to ask before it sends, deletes, buys or installs anything. It can still get things wrong, so watch it.</li>
+    <li>Stop it any time: press <kbd>Esc</kbd> twice, or say “stop”.</li>
+    <li>It can look up file names, folder names, open windows and what’s playing on this PC, so it can find things for you.</li>
+    <li>Your screen, voice and those names go to Google’s Gemini. On a free key Google may use them to improve its products, and people there may review them. Close anything private first.</li>
+  </ul>
+
+  <h2>Your free Google key</h2>
+  <p class="get">Takes a minute, no card: sign in with Google, press “Create API key”, copy it, and paste it below. It’s kept on this PC only.</p>
+  <button type="button" id="get" class="get">Open Google to get a key</button>
+  <form id="f">
+    <div class="row">
+      <div><label for="key">Key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste it here"></div>
+      <div class="voice"><label for="voice">Voice</label><select id="voice"><option>Puck</option><option>Kore</option><option>Charon</option><option>Aoede</option><option>Fenrir</option><option>Leda</option></select></div>
+    </div>
+    <div id="note" role="alert"></div>
+    <button id="save">I understand, let’s go</button>
+  </form>
+<script src="setup.js"></script>
+</body></html>
